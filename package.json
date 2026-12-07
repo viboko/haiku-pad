@@ -1,0 +1,36 @@
+{
+  "name": "haiku-pad",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A tiny editor for writing haiku that saves each one to your own Solid Pod: an example of an app built on Solid Accord",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/viboko/haiku-pad.git"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "^5.3.0",
+    "@viboko/solid-accord-browser": "0.1.0",
+    "@viboko/solid-accord-core": "0.1.0",
+    "@viboko/solid-save-button": "0.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "@viboko/solid-accord-vocabulary": "0.1.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "coverage": "vitest run --coverage"
+  }
+}

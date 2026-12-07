@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Haiku Pad</title>
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/icons/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/icons/favicon-16x16.png" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180">
+    <meta name="apple-mobile-web-app-title" content="Haiku Pad">
+    <link rel="manifest" href="/site.webmanifest">
+    <!-- Linked here, not imported from main.ts, so it applies before the first paint. -->
+    <link rel="stylesheet" href="/src/ui/style.css">
+    <link rel="stylesheet" href="/src/save-button.css">
+</head>
+<body>
+    <main class="pad pad--loading">
+        <h1 class="pad__logo"><img src="/src/ui/assets/haiku-pad-logo.svg" alt="Haiku Pad" width="858" height="593"></h1>
+        <!-- A dialog-method form outside a dialog goes nowhere when submitted, so without JavaScript, submitting it
+             doesn't reload the page and lose the haiku. With it, the pad handles saving. -->
+        <form id="haiku-form" class="pad__form" method="dialog">
+            <div class="pad__field">
+                <div id="haiku-text" class="haiku-lines" role="group" aria-label="Haiku">
+                    <div class="haiku-lines__rows"></div>
+                    <!-- Without JavaScript, a plain box for the haiku, as if counting syllables were off. -->
+                    <noscript>
+                        <textarea class="haiku-lines__plain" aria-label="Haiku" spellcheck="false"
+                            placeholder="Ask the oak tree first&#10;she may lend you her shadow&#10;but never her roots"></textarea>
+                    </noscript>
+                    <div class="haiku-lines__footer">
+                        <span>Aim for 5 · 7 · 5 = 17.</span>
+                        <span class="haiku-lines__grand">Total
+                            <b class="haiku-lines__total" aria-live="polite">0</b></span>
+                    </div>
+                </div>
+                <div class="pad__below">
+                    <label class="pad__checkbox">
+                        <input id="show-counts" type="checkbox" checked>
+                        Count syllables
+                    </label>
+                    <!-- The Save button, which @viboko/solid-save-button builds here, styled by src/save-button.css. -->
+                    <div id="save-button" class="pad__save"></div>
+                </div>
+                <noscript>
+                    <p class="pad__noscript">Turn on JavaScript to count syllables and save your haiku.</p>
+                </noscript>
+            </div>
+        </form>
+
+        <details class="pad__rules">
+            <summary>What makes a haiku?</summary>
+            <p>A haiku (<span lang="ja">俳句</span>) is a very short poem that first came from Japan. In English it
+                usually has three lines with a set number of syllables on each line:</p>
+            <ul>
+                <li>Five on the first line,</li>
+                <li>Seven on the second line,</li>
+                <li>And five on the third.</li>
+            </ul>
+            <p>A haiku often captures one small moment, especially in nature, and hints at the season, such as snow
+                for winter or blossom for spring. Many have a pause or a twist that sets two images side by side.
+                Rhyme isn't needed.</p>
+            <p>The counts under each word help with the syllables. An amber count, like
+                <span class="pad__either">2–3</span> for “family”, means the word can be said more than one way.
+                They're all good guesses, so trust your ear when they seem wrong.</p>
+            <p><a href="https://en.wikipedia.org/wiki/Haiku" target="_blank" rel="noopener">Read more about haiku on
+                Wikipedia<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        </details>
+    </main>
+
+    <footer class="footer">
+        Part of <a href="https://satchel.viboko.dev" target="_blank" rel="noopener">Satchel<span
+            class="visually-hidden"> (opens in a new tab)</span></a>
+        · <a href="https://github.com/viboko/haiku-pad" target="_blank" rel="noopener">Source code<span
+            class="visually-hidden"> (opens in a new tab)</span></a>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

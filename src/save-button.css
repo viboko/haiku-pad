@@ -1,0 +1,12 @@
+/*
+ * The Save button's look, from @viboko/solid-save-button, drawn to suit Haiku Pad: in Fredoka, as the rest of the
+ * page, with the cream of the Haiku Pad logo where saves stay in the browser. The button's own rules start from
+ * `.solid-save-button`, so these set its custom properties on #save-button, which outweighs it.
+ */
+
+@import '@viboko/solid-save-button/style.css';
+
+#save-button {
+    --ssb-font: Fredoka, ui-rounded, system-ui, sans-serif;
+    --ssb-local-soft: #fdf3d8;
+}
