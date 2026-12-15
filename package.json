@@ -16,7 +16,7 @@
     "@viboko/solid-save-button": "0.1.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "@viboko/solid-accord-vocabulary": "0.1.0",
     "@vitest/coverage-v8": "^5.1.2",
