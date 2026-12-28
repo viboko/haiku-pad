@@ -16,12 +16,12 @@
     "@viboko/solid-save-button": "0.1.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@viboko/solid-accord-vocabulary": "0.1.0",
     "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^31.3.0",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vite": "^8.4.4",
     "vitest": "^5.1.0"
   },
